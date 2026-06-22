@@ -1,0 +1,91 @@
+method,table,column,rule_type,rule_value,confidence,evidence
+M2,gold.fct_sales,sales_line_id,type,string,0.95,profiling_dtype
+M2,gold.fct_sales,sales_line_id,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,sales_line_id,unique,True,1.0,distinct_count=row_count and null_count=0
+M2,gold.fct_sales,sales_line_id,pk_candidate,True,0.7,profiling_only
+M2,gold.fct_sales,sales_line_id,pattern,SL_\d+,1.0,regex_match_ratio=1.0
+M2,gold.fct_sales,order_id,type,string,0.95,profiling_dtype
+M2,gold.fct_sales,order_id,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,order_id,pk_candidate,True,0.7,profiling_only
+M2,gold.fct_sales,order_id,pattern,[0-9a-f]{32},1.0,regex_match_ratio=1.0
+M2,gold.fct_sales,customer_id,type,string,0.95,profiling_dtype
+M2,gold.fct_sales,customer_id,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,customer_id,pk_candidate,True,0.7,profiling_only
+M2,gold.fct_sales,customer_id,pattern,[0-9a-f]{32},1.0,regex_match_ratio=1.0
+M2,gold.fct_sales,product_id,type,string,0.95,profiling_dtype
+M2,gold.fct_sales,product_id,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,product_id,pattern,[0-9a-f]{32},1.0,regex_match_ratio=1.0
+M2,gold.fct_sales,seller_id,type,string,0.95,profiling_dtype
+M2,gold.fct_sales,seller_id,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,seller_id,pattern,[0-9a-f]{32},1.0,regex_match_ratio=1.0
+M2,gold.fct_sales,order_status,type,string,0.95,profiling_dtype
+M2,gold.fct_sales,order_status,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,order_purchase_timestamp,type,timestamp,0.95,profiling_dtype
+M2,gold.fct_sales,order_purchase_timestamp,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,order_purchase_timestamp,pk_candidate,True,0.7,profiling_only
+M2,gold.fct_sales,order_purchase_date,type,timestamp,0.95,profiling_dtype
+M2,gold.fct_sales,order_purchase_date,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,order_purchase_date_key,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,order_purchase_date_key,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,order_purchase_date_key,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,order_purchase_date_key,pattern,\d{8},1.0,regex_match_ratio=1.0
+M2,gold.fct_sales,order_approved_at,type,timestamp,0.95,profiling_dtype
+M2,gold.fct_sales,order_approved_at,pk_candidate,True,0.7,profiling_only
+M2,gold.fct_sales,order_delivered_carrier_date,type,timestamp,0.95,profiling_dtype
+M2,gold.fct_sales,order_delivered_carrier_date,pk_candidate,True,0.7,profiling_only
+M2,gold.fct_sales,order_delivered_customer_date,type,timestamp,0.95,profiling_dtype
+M2,gold.fct_sales,order_delivered_customer_date,pk_candidate,True,0.7,profiling_only
+M2,gold.fct_sales,order_estimated_delivery_date,type,timestamp,0.95,profiling_dtype
+M2,gold.fct_sales,order_estimated_delivery_date,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,order_estimated_delivery_date_key,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,order_estimated_delivery_date_key,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,order_estimated_delivery_date_key,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,order_estimated_delivery_date_key,pattern,\d{8},1.0,regex_match_ratio=1.0
+M2,gold.fct_sales,shipping_limit_date,type,timestamp,0.95,profiling_dtype
+M2,gold.fct_sales,shipping_limit_date,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,shipping_limit_date,pk_candidate,True,0.7,profiling_only
+M2,gold.fct_sales,quantity,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,quantity,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,quantity,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,item_price,type,double,0.95,profiling_dtype
+M2,gold.fct_sales,item_price,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,item_price,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,freight_value,type,double,0.95,profiling_dtype
+M2,gold.fct_sales,freight_value,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,freight_value,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,item_gross_value,type,double,0.95,profiling_dtype
+M2,gold.fct_sales,item_gross_value,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,item_gross_value,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,line_total_with_freight,type,double,0.95,profiling_dtype
+M2,gold.fct_sales,line_total_with_freight,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,line_total_with_freight,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,payment_value_total,type,double,0.95,profiling_dtype
+M2,gold.fct_sales,payment_value_total,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,payments_count,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,payments_count,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,payment_installments_max,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,payment_installments_max,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,has_credit_card,type,boolean,0.95,profiling_dtype
+M2,gold.fct_sales,has_boleto,type,boolean,0.95,profiling_dtype
+M2,gold.fct_sales,has_voucher,type,boolean,0.95,profiling_dtype
+M2,gold.fct_sales,has_debit_card,type,boolean,0.95,profiling_dtype
+M2,gold.fct_sales,has_not_defined_payment,type,boolean,0.95,profiling_dtype
+M2,gold.fct_sales,review_count,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,review_count,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,review_score_avg,type,double,0.95,profiling_dtype
+M2,gold.fct_sales,review_score_avg,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,review_score_min,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,review_score_min,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,review_score_max,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,review_score_max,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,has_review,type,boolean,0.95,profiling_dtype
+M2,gold.fct_sales,delivery_days,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,delivery_days,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,delivery_delay_days,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,is_delivered_late,type,boolean,0.95,profiling_dtype
+M2,gold.fct_sales,min_source_order_item_id,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,min_source_order_item_id,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,min_source_order_item_id,non_negative,>= 0,0.8,observed_min>=0
+M2,gold.fct_sales,max_source_order_item_id,type,integer,0.95,profiling_dtype
+M2,gold.fct_sales,max_source_order_item_id,not_null,True,1.0,null_count=0
+M2,gold.fct_sales,max_source_order_item_id,non_negative,>= 0,0.8,observed_min>=0

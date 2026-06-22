@@ -1,0 +1,8 @@
+table,column,row_count,null_count,distinct_count,non_null_ratio,dtype,logical_type,is_boolean_like,hex32_ratio,sales_line_ratio,digits8_ratio,top_values,min_value,max_value,negative_count
+gold.dim_dates,date_key,672,0,672,1.0,int32,integer,False,0.0,0.0,1.0,,20160904,20181025,0.0
+gold.dim_dates,date,672,0,672,1.0,datetime64[us],timestamp,False,0.0,0.0,0.0,2016-09-04:1|2016-09-05:1|2016-09-15:1|2016-10-02:1|2016-10-03:1|2016-10-04:1|2016-10-05:1|2016-10-06:1|2016-10-07:1|2016-10-08:1|2016-10-09:1|2016-10-10:1|2016-10-20:1|2016-10-25:1|2016-10-27:1|2016-10-28:1|2016-11-07:1|2016-11-23:1|2016-11-24:1|2016-11-25:1,2016-09-04,2018-10-25,
+gold.dim_dates,year,672,0,3,1.0,int32,integer,False,0.0,0.0,0.0,,2016,2018,0.0
+gold.dim_dates,quarter,672,0,4,1.0,int8,integer,False,0.0,0.0,0.0,,1,4,0.0
+gold.dim_dates,month,672,0,12,1.0,int8,integer,False,0.0,0.0,0.0,,1,12,0.0
+gold.dim_dates,day,672,0,31,1.0,int8,integer,False,0.0,0.0,0.0,,1,31,0.0
+gold.dim_dates,weekday,672,0,7,1.0,int8,integer,False,0.0,0.0,0.0,,1,7,0.0

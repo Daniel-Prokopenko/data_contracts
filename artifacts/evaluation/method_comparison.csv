@@ -1,0 +1,5 @@
+generated_rules,true_positive,false_positive,false_negative,precision,recall,f1,rule_type_coverage,manual_review_effort,precision_at_0_80,calibration_error,method
+38,38,0,58,1.0,0.3958,0.5672,1,1.0,1.0,0.0,M1
+90,70,20,26,0.7778,0.7292,0.7527,6,1.2857,0.8415,0.3649,M2
+17,5,12,91,0.2941,0.0521,0.0885,3,3.4,0.6667,0.2578,M3
+115,76,39,20,0.6609,0.7917,0.7204,10,1.5132,0.8132,0.44,M6

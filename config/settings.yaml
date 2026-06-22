@@ -1,0 +1,32 @@
+project_name: data_contract_inference
+target_table: gold.fct_sales
+
+paths:
+  data_dir: ./data
+  workload_sql: ./data/gold_workload.sql
+  artifacts_dir: ./artifacts
+  benchmark_path: ./benchmarks/fct_sales_benchmark.yaml
+  manual_labels_path: ./benchmarks/fct_sales_manual_labels.csv
+
+tables:
+  - name: gold.dim_customers
+    file: dim_customers.parquet
+    primary_key: customer_id
+  - name: gold.dim_dates
+    file: dim_dates.parquet
+    primary_key: date_key
+  - name: gold.dim_products
+    file: dim_products.parquet
+    primary_key: product_id
+  - name: gold.dim_sellers
+    file: dim_sellers.parquet
+    primary_key: seller_id
+  - name: gold.fct_sales
+    file: fct_sales.parquet
+    primary_key: sales_line_id
+
+evaluation:
+  target_methods: [M1, M2, M3, M6]
+  confidence_threshold: 0.80
+  candidate_threshold: 0.70
+  strong_pk_threshold: 0.85

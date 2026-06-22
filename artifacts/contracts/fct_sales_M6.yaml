@@ -1,0 +1,917 @@
+apiVersion: v3.1.0
+kind: DataContract
+id: gold.fct_sales.generated
+name: Generated contract for gold.fct_sales
+version: 1.0.0
+status: draft
+domain: ecommerce
+schema:
+- id: fct_sales
+  name: fct_sales
+  physicalName: fct_sales
+  logicalType: object
+  physicalType: table
+  dataGranularityDescription: One row represents one sales line in the Gold analytical
+    mart.
+  properties:
+  - name: sales_line_id
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - metric: duplicateValues
+      mustBe: 0
+      dimension: uniqueness
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        pattern: SL_\d+
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: distinct_count=row_count and null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7
+        evidence: profiling_only
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: regex_match_ratio=1.0
+    logicalType: string
+    required: true
+    unique: true
+  - name: order_id
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        pattern: '[0-9a-f]{32}'
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7
+        evidence: profiling_only
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: regex_match_ratio=1.0
+    - property: grain_candidate
+      value: true
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: group_by_or_count_distinct
+    logicalType: string
+    required: true
+  - name: customer_id
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        pattern: '[0-9a-f]{32}'
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7
+        evidence: profiling_only
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: regex_match_ratio=1.0
+    - property: join_key_candidate
+      value: true
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: join_usage
+    logicalType: string
+    required: true
+  - name: product_id
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        pattern: '[0-9a-f]{32}'
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: regex_match_ratio=1.0
+    - property: join_key_candidate
+      value: true
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: join_usage
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7626
+        evidence: profiling+sql
+    logicalType: string
+    required: true
+  - name: seller_id
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        pattern: '[0-9a-f]{32}'
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: regex_match_ratio=1.0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.78
+        evidence: sql_usage
+    - property: join_key_candidate
+      value: true
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: join_usage
+    - property: grain_candidate
+      value: true
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: group_by_or_count_distinct
+    logicalType: string
+    required: true
+    criticalDataElement: true
+  - name: order_status
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        observedValues: delivered:100196|shipped:1127|canceled:465|invoiced:322|processing:306|unavailable:7|approved:2
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.825
+        evidence: profiling+sql
+    logicalType: string
+    required: true
+  - name: order_purchase_timestamp
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7
+        evidence: profiling_only
+    logicalType: timestamp
+    required: true
+  - name: order_purchase_date
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.95
+        evidence: profiling_dtype
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    logicalType: timestamp
+    required: true
+  - name: order_purchase_date_key
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE order_purchase_date_key < 0
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        pattern: \d{8}
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: regex_match_ratio=1.0
+    - property: join_key_candidate
+      value: true
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: join_usage
+    logicalType: integer
+    required: true
+  - name: order_approved_at
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7
+        evidence: profiling_only
+    logicalType: timestamp
+  - name: order_delivered_carrier_date
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7
+        evidence: profiling_only
+    logicalType: timestamp
+  - name: order_delivered_customer_date
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7
+        evidence: profiling_only
+    logicalType: timestamp
+  - name: order_estimated_delivery_date
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    logicalType: timestamp
+    required: true
+  - name: order_estimated_delivery_date_key
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE order_estimated_delivery_date_key
+        < 0
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        pattern: \d{8}
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: regex_match_ratio=1.0
+    logicalType: integer
+    required: true
+  - name: shipping_limit_date
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.7
+        evidence: profiling_only
+    logicalType: timestamp
+    required: true
+  - name: quantity
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE quantity < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+    required: true
+  - name: item_price
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE item_price < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: double
+    required: true
+  - name: freight_value
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE freight_value < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: double
+    required: true
+  - name: item_gross_value
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE item_gross_value < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: double
+    required: true
+  - name: line_total_with_freight
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE line_total_with_freight < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: double
+    required: true
+  - name: payment_value_total
+    quality:
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE payment_value_total < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: double
+  - name: payments_count
+    quality:
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE payments_count < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+  - name: payment_installments_max
+    quality:
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE payment_installments_max <
+        0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+  - name: has_credit_card
+    quality:
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        observedValues: nan
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.77
+        evidence: profiling+sql
+    logicalType: boolean
+  - name: has_boleto
+    quality:
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        observedValues: nan
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.71
+        evidence: profiling+sql
+    logicalType: boolean
+  - name: has_voucher
+    quality:
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        observedValues: nan
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.77
+        evidence: profiling+sql
+    logicalType: boolean
+  - name: has_debit_card
+    quality:
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        observedValues: nan
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.71
+        evidence: profiling+sql
+    logicalType: boolean
+  - name: has_not_defined_payment
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    logicalType: boolean
+  - name: review_count
+    quality:
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE review_count < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+  - name: review_score_avg
+    quality:
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE review_score_avg < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: double
+  - name: review_score_min
+    quality:
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE review_score_min < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+  - name: review_score_max
+    quality:
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE review_score_max < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+  - name: has_review
+    quality:
+    - metric: invalidValues
+      mustBe: 0
+      dimension: validity
+      arguments:
+        observedValues: nan
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.9734
+        evidence: profiling+sql
+    logicalType: boolean
+  - name: delivery_days
+    quality:
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE delivery_days < 0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+  - name: delivery_delay_days
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    logicalType: integer
+  - name: is_delivered_late
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    logicalType: boolean
+  - name: min_source_order_item_id
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE min_source_order_item_id <
+        0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+    required: true
+  - name: max_source_order_item_id
+    quality:
+    - metric: nullValues
+      mustBe: 0
+      dimension: completeness
+    - type: sql
+      mustBe: 0
+      dimension: validity
+      query: SELECT COUNT(*) FROM gold.fct_sales WHERE max_source_order_item_id <
+        0
+    customProperties:
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: schema
+    - property: inference
+      value:
+        method: M6
+        confidence: 1.0
+        evidence: null_count=0
+    - property: inference
+      value:
+        method: M6
+        confidence: 0.8
+        evidence: observed_min>=0
+    logicalType: integer
+    required: true

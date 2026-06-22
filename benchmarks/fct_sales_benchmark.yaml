@@ -1,0 +1,223 @@
+dataset: gold.fct_sales
+
+columns:
+  - name: sales_line_id
+    logicalType: string
+    required: true
+    unique: true
+    primaryKey: true
+    pattern: "SL_\\d+"
+    criticalDataElement: true
+
+  - name: order_id
+    logicalType: string
+    required: true
+    pattern: "[0-9a-f]{32}"
+    criticalDataElement: true
+
+  - name: customer_id
+    logicalType: string
+    required: true
+    pattern: "[0-9a-f]{32}"
+    criticalDataElement: true
+
+  - name: product_id
+    logicalType: string
+    required: true
+    pattern: "[0-9a-f]{32}"
+    criticalDataElement: true
+
+  - name: seller_id
+    logicalType: string
+    required: true
+    pattern: "[0-9a-f]{32}"
+    criticalDataElement: true
+
+  - name: order_status
+    logicalType: string
+    required: true
+    criticalDataElement: true
+
+  - name: order_purchase_timestamp
+    logicalType: timestamp
+    required: true
+    criticalDataElement: true
+
+  - name: order_purchase_date
+    logicalType: date
+    required: true
+    criticalDataElement: true
+
+  - name: order_purchase_date_key
+    logicalType: integer
+    required: true
+    pattern: "\\d{8}"
+    criticalDataElement: true
+
+  - name: order_approved_at
+    logicalType: timestamp
+
+  - name: order_delivered_carrier_date
+    logicalType: timestamp
+
+  - name: order_delivered_customer_date
+    logicalType: timestamp
+
+  - name: order_estimated_delivery_date
+    logicalType: timestamp
+    required: true
+
+  - name: order_estimated_delivery_date_key
+    logicalType: integer
+    required: true
+    pattern: "\\d{8}"
+
+  - name: shipping_limit_date
+    logicalType: timestamp
+    required: true
+
+  - name: quantity
+    logicalType: integer
+    required: true
+    criticalDataElement: true
+
+  - name: item_price
+    logicalType: double
+    required: true
+    criticalDataElement: true
+
+  - name: freight_value
+    logicalType: double
+    required: true
+    criticalDataElement: true
+
+  - name: item_gross_value
+    logicalType: double
+    required: true
+    criticalDataElement: true
+
+  - name: line_total_with_freight
+    logicalType: double
+    required: true
+
+  - name: payment_value_total
+    logicalType: double
+
+  - name: payments_count
+    logicalType: integer
+
+  - name: payment_installments_max
+    logicalType: integer
+
+  - name: has_credit_card
+    logicalType: boolean
+
+  - name: has_boleto
+    logicalType: boolean
+
+  - name: has_voucher
+    logicalType: boolean
+
+  - name: has_debit_card
+    logicalType: boolean
+
+  - name: has_not_defined_payment
+    logicalType: boolean
+
+  - name: review_count
+    logicalType: integer
+
+  - name: review_score_avg
+    logicalType: double
+    criticalDataElement: true
+
+  - name: review_score_min
+    logicalType: integer
+
+  - name: review_score_max
+    logicalType: integer
+
+  - name: has_review
+    logicalType: boolean
+
+  - name: delivery_days
+    logicalType: integer
+
+  - name: delivery_delay_days
+    logicalType: integer
+    criticalDataElement: true
+
+  - name: is_delivered_late
+    logicalType: boolean
+
+  - name: min_source_order_item_id
+    logicalType: integer
+    required: true
+
+  - name: max_source_order_item_id
+    logicalType: integer
+    required: true
+
+quality_rules:
+  - column: order_status
+    rule_type: allowed_values_candidate
+    rule_value:
+      - approved
+      - canceled
+      - delivered
+      - invoiced
+      - processing
+      - shipped
+      - unavailable
+
+  - column: quantity
+    rule_type: non_negative
+    rule_value: ">= 1"
+
+  - column: item_price
+    rule_type: non_negative
+    rule_value: ">= 0"
+
+  - column: freight_value
+    rule_type: non_negative
+    rule_value: ">= 0"
+
+  - column: item_gross_value
+    rule_type: non_negative
+    rule_value: ">= 0"
+
+  - column: line_total_with_freight
+    rule_type: non_negative
+    rule_value: ">= 0"
+
+  - column: payment_value_total
+    rule_type: non_negative
+    rule_value: ">= 0"
+
+  - column: review_score_avg
+    rule_type: range_between
+    rule_value: "[1, 5]"
+
+  - column: review_score_min
+    rule_type: range_between
+    rule_value: "[1, 5]"
+
+  - column: review_score_max
+    rule_type: range_between
+    rule_value: "[1, 5]"
+
+references:
+  - column: customer_id
+    target: gold.dim_customers.customer_id
+
+  - column: product_id
+    target: gold.dim_products.product_id
+
+  - column: seller_id
+    target: gold.dim_sellers.seller_id
+
+  - column: order_purchase_date_key
+    target: gold.dim_dates.date_key
+
+  - column: order_estimated_delivery_date_key
+    target: gold.dim_dates.date_key
